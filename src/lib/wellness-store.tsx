@@ -192,5 +192,5 @@ export const MOODS: {
 ];
 
 export function moodMeta(key: MoodKey) {
-  return MOODS.find((m) => m.key === key) ?? MOODS[2];
+  return MOODS.find((m) => m.key === key) ?? MOODS[2]!;
 }

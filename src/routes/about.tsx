@@ -84,10 +84,10 @@ function AboutPage() {
         </div>
         <div className="mt-5 rounded-2xl bg-gradient-to-br from-accent/50 to-primary/10 p-6">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
-            {PHASES[phase].summary}
+            {PHASES[phase]!.summary}
           </p>
           <ul className="mt-3 space-y-2 text-sm">
-            {PHASES[phase].points.map((pt) => (
+            {PHASES[phase]!.points.map((pt) => (
               <li key={pt} className="flex gap-2">
                 <span className="text-primary">•</span>
                 <span>{pt}</span>
@@ -115,7 +115,7 @@ function AboutPage() {
             </button>
           ))}
         </div>
-        <p className="mt-5 rounded-2xl bg-muted/60 p-5 text-sm">{FLOW[step].body}</p>
+        <p className="mt-5 rounded-2xl bg-muted/60 p-5 text-sm">{FLOW[step]!.body}</p>
       </div>
 
       <div className="soft-card mt-6 p-6">

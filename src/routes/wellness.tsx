@@ -51,13 +51,13 @@ function BreathingCard() {
           }
           return next;
         });
-        return PHASES[(phase + 1) % PHASES.length].seconds;
+        return PHASES[(phase + 1) % PHASES.length]!.seconds;
       });
     }, 1000);
     return () => window.clearInterval(id);
   }, [running, phase, completeActivity]);
 
-  const current = PHASES[phase];
+  const current = PHASES[phase]!;
 
   return (
     <div className="soft-card p-6">
@@ -145,7 +145,7 @@ function RelaxationCard() {
       </p>
 
       <div className="my-6 flex-1 rounded-2xl bg-gradient-to-br from-accent/60 to-primary/10 p-6">
-        <p className="text-lg leading-relaxed">{RELAXATION[step]}</p>
+        <p className="text-lg leading-relaxed">{RELAXATION[step]!}</p>
         <p className="mt-4 text-xs text-muted-foreground">
           Step {step + 1} of {RELAXATION.length}
         </p>
@@ -258,7 +258,10 @@ function ReflectionCard() {
         <button
           type="button"
           onClick={() => {
-            if (!text.trim()) return toast("Add a few words first.");
+            if (!text.trim()) {
+              toast("Add a few words first.");
+              return;
+            }
             addReflection(text.trim());
             completeActivity("reflection");
             setText("");
