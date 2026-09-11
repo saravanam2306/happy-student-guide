@@ -77,14 +77,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Mindful Campus — AI Mental Wellness Assistant" },
+      {
+        name: "description",
+        content:
+          "A calm, student-first mental wellness companion: mood check-ins, supportive AI chat, breathing exercises and campus support resources.",
+      },
+      { name: "author", content: "Mindful Campus" },
+      { property: "og:title", content: "Mindful Campus — AI Mental Wellness Assistant" },
+      {
+        property: "og:description",
+        content: "Mood check-ins, supportive chat and wellness activities for college students.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -119,8 +125,19 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <WellnessProvider>
+        <div className="app-gradient min-h-screen">
+          <SiteNav />
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <footer className="mx-auto max-w-6xl px-4 pb-10 pt-6 text-center text-xs text-muted-foreground">
+            Privacy First • User Consent • Human Oversight — Mindful Campus is a supportive tool, not a
+            substitute for professional care.
+          </footer>
+        </div>
+        <Toaster position="top-center" />
+      </WellnessProvider>
     </QueryClientProvider>
   );
 }
+
