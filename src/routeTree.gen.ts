@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as MoodRouteImport } from './routes/mood'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as WellnessRouteImport } from './routes/wellness'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +37,16 @@ const MoodRoute = MoodRouteImport.update({
   path: '/mood',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WellnessRoute = WellnessRouteImport.update({
   id: '/wellness',
   path: '/wellness',
@@ -46,6 +58,8 @@ export interface FileRoutesByFullPath {
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
   '/mood': typeof MoodRoute
+  '/profile': typeof ProfileRoute
+  '/support': typeof SupportRoute
   '/wellness': typeof WellnessRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +67,8 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
   '/mood': typeof MoodRoute
+  '/profile': typeof ProfileRoute
+  '/support': typeof SupportRoute
   '/wellness': typeof WellnessRoute
 }
 export interface FileRoutesById {
@@ -61,14 +77,26 @@ export interface FileRoutesById {
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
   '/mood': typeof MoodRoute
+  '/profile': typeof ProfileRoute
+  '/support': typeof SupportRoute
   '/wellness': typeof WellnessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/chat' | '/history' | '/mood' | '/wellness'
+  fullPaths:
+    '/' | '/chat' | '/history' | '/mood' | '/profile' | '/support' | '/wellness'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chat' | '/history' | '/mood' | '/wellness'
-  id: '__root__' | '/' | '/chat' | '/history' | '/mood' | '/wellness'
+  to:
+    '/' | '/chat' | '/history' | '/mood' | '/profile' | '/support' | '/wellness'
+  id:
+    | '__root__'
+    | '/'
+    | '/chat'
+    | '/history'
+    | '/mood'
+    | '/profile'
+    | '/support'
+    | '/wellness'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +104,8 @@ export interface RootRouteChildren {
   ChatRoute: typeof ChatRoute
   HistoryRoute: typeof HistoryRoute
   MoodRoute: typeof MoodRoute
+  ProfileRoute: typeof ProfileRoute
+  SupportRoute: typeof SupportRoute
   WellnessRoute: typeof WellnessRoute
 }
 
@@ -109,6 +139,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoodRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wellness': {
       id: '/wellness'
       path: '/wellness'
@@ -124,6 +168,8 @@ const rootRouteChildren: RootRouteChildren = {
   ChatRoute: ChatRoute,
   HistoryRoute: HistoryRoute,
   MoodRoute: MoodRoute,
+  ProfileRoute: ProfileRoute,
+  SupportRoute: SupportRoute,
   WellnessRoute: WellnessRoute,
 }
 export const routeTree = rootRouteImport
