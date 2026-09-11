@@ -143,3 +143,23 @@
     color: var(--color-foreground);
   }
 }
+
+@utility app-gradient {
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, color-mix(in oklab, var(--color-primary) 18%, transparent), transparent),
+    radial-gradient(50rem 35rem at 95% 0%, color-mix(in oklab, var(--color-accent) 60%, transparent), transparent),
+    linear-gradient(180deg, var(--color-background), var(--color-background));
+}
+
+@utility soft-card {
+  background-color: color-mix(in oklab, var(--color-card) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-border) 80%, transparent);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 18px 40px -28px color-mix(in oklab, var(--color-foreground) 45%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+@keyframes breathe-in {
+  from { transform: scale(0.7); }
+  to { transform: scale(1); }
+}
