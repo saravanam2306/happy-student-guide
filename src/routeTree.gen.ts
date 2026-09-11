@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as MoodRouteImport } from './routes/mood'
@@ -20,6 +21,11 @@ import { Route as WellnessRouteImport } from './routes/wellness'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatRoute = ChatRouteImport.update({
@@ -55,6 +61,7 @@ const WellnessRoute = WellnessRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
   '/mood': typeof MoodRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
   '/mood': typeof MoodRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
   '/mood': typeof MoodRoute
@@ -84,13 +93,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/chat' | '/history' | '/mood' | '/profile' | '/support' | '/wellness'
+    | '/'
+    | '/about'
+    | '/chat'
+    | '/history'
+    | '/mood'
+    | '/profile'
+    | '/support'
+    | '/wellness'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/chat' | '/history' | '/mood' | '/profile' | '/support' | '/wellness'
+    | '/'
+    | '/about'
+    | '/chat'
+    | '/history'
+    | '/mood'
+    | '/profile'
+    | '/support'
+    | '/wellness'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/chat'
     | '/history'
     | '/mood'
@@ -101,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ChatRoute: typeof ChatRoute
   HistoryRoute: typeof HistoryRoute
   MoodRoute: typeof MoodRoute
@@ -116,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chat': {
@@ -165,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ChatRoute: ChatRoute,
   HistoryRoute: HistoryRoute,
   MoodRoute: MoodRoute,
